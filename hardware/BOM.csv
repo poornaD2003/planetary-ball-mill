@@ -1,0 +1,9 @@
+Item,Description,Manufacturer/Part Number,Quantity,Rated Specification,Source,Notes
+,ESP32 development board,,,,,Select exact board before wiring
+,Motor and compatible drive,,,,,Sizing requires engineering calculations
+,RPM sensor,,,,,Select based on shaft and speed range
+,Temperature sensor,,,,,Select mounting and range
+,Vibration sensor,,,,,Select range and bandwidth
+,Emergency stop device,,,,,Hardwired safety chain
+,Guard interlock,,,,,Hardwired safety chain
+,Protective enclosure,,,,,Engineering review required

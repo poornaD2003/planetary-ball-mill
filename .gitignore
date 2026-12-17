@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+
+# PlatformIO / Arduino
+.pio/
+.vscode/
+*.elf
+*.hex
+*.bin
+
+# Blender backups and temporary files
+*.blend1
+*.blend2
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
