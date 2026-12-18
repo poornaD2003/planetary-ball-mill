@@ -352,6 +352,27 @@ bool readTouch(int16_t& x, int16_t& y) {
 }
 
 void pollTouch(uint32_t nowMs) {
+#ifdef WOKWI_SIM
+  while (Serial.available() > 0) {
+    const char command = static_cast<char>(Serial.read());
+    if (command == 's') {
+      handleTap(277, 210, nowMs);
+    } else if (command == 'b') {
+      handleTap(20, 15, nowMs);
+    } else if (command == '+') {
+      handleTap(286, 58, nowMs);
+    } else if (command == '-') {
+      handleTap(221, 58, nowMs);
+    } else if (command == 't') {
+      handleTap(275, 165, nowMs);
+    } else if (command == 'd') {
+      handleTap(80, 210, nowMs);
+    } else if (command == 'v') {
+      handleTap(230, 210, nowMs);
+    }
+  }
+#endif
+
   if (static_cast<uint32_t>(nowMs - lastTouchPollMs) <
       Config::touchPollIntervalMs) {
     return;

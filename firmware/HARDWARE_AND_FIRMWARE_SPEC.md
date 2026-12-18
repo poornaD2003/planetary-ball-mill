@@ -358,6 +358,9 @@ be reviewed for startup/reset behavior by a qualified electrical engineer.
   still be verified electrically to remain within 3.3 V.
 - Serial telemetry is CSV at 115200 baud. ADC columns are explicitly raw
   counts; no current value in amperes is emitted.
+- A separate PlatformIO `wokwi` environment compiles simulation-only serial
+  shortcuts for navigating the HMI. These do not alter GPIO assignments or
+  enable motor outputs.
 
 ## 11. Calibration and commissioning checklist
 
@@ -395,6 +398,11 @@ uncalibrated behavior.
   configured N16R8 octal-PSRAM memory type.
 - **Hardware:** Not tested on the physical board, display, touch panel, sensor,
   motor, or power rails.
+- **Wokwi:** The project includes a virtual ESP32-S3 and ILI9341 dashboard
+  preview. The `wokwi` PlatformIO environment builds successfully and
+  `diagram.json` parses as valid JSON. The simulator was not launched in this
+  environment. XPT2046 touch input is not modeled; serial shortcuts provide
+  HMI navigation in the `wokwi` build only.
 - **Upload readiness:** A successful compile does not validate the physical
   module variant, touch calibration, pin electrical levels, or machine safety.
   Confirm the actual board is N16R8 and keep motor power disconnected during
